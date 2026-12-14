@@ -37,6 +37,16 @@ int main(int argc, char **argv) {
 	}
 
 	printf("Trung bình cộng của các phần tử của ma trận có giá trị lớn hơn 10: %.2lf\n", (total / count));
+
+	for (int i = 0; i < m; i++) {
+		double minn = matrix[0][i];
+
+		for (int j = 0; j < n; j++) {
+			if (matrix[j][i] < minn) minn = matrix[j][i];
+		}
+
+		printf("Phần tử có giá trị nhỏ nhất ở cột %d là: %lf\n", (i + 1), minn);
+	}
 	
 	return 0;
 }

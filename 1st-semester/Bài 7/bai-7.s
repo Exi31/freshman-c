@@ -22,6 +22,9 @@
 	.align 8
 .LC9:
 	.base64	"VHJ1bmcgYsOsbmggY+G7mW5nIGPhu6dhIGPDoWMgcGjhuqduIHThu60gY+G7p2EgbWEgdHLhuq1uIGPDsyBnacOhIHRy4buLIGzhu5tuIGjGoW4gMTA6ICUuMmxmCgA="
+	.align 8
+.LC10:
+	.base64	"UGjhuqduIHThu60gY8OzIGdpw6EgdHLhu4sgbmjhu48gbmjhuqV0IOG7nyBj4buZdCAlZCBsw6A6ICVsZgoA"
 	.text
 	.globl	main
 	.type	main, @function
@@ -37,12 +40,12 @@ main:
 	push	r13
 	push	r12
 	push	rbx
-	sub	rsp, 104
+	sub	rsp, 120
 	.cfi_offset 13, -24
 	.cfi_offset 12, -32
 	.cfi_offset 3, -40
-	mov	DWORD PTR -116[rbp], edi
-	mov	QWORD PTR -128[rbp], rsi
+	mov	DWORD PTR -132[rbp], edi
+	mov	QWORD PTR -144[rbp], rsi
 	mov	rax, QWORD PTR fs:40
 	mov	QWORD PTR -40[rbp], rax
 	xor	eax, eax
@@ -52,8 +55,8 @@ main:
 	mov	rdi, rax
 	mov	eax, 0
 	call	printf@PLT
-	lea	rdx, -96[rbp]
-	lea	rax, -100[rbp]
+	lea	rdx, -112[rbp]
+	lea	rax, -116[rbp]
 	lea	rcx, .LC1[rip]
 	mov	rsi, rax
 	mov	rdi, rcx
@@ -65,22 +68,22 @@ main:
 	mov	rdi, rax
 	mov	eax, 0
 	call	printf@PLT
-	lea	rdx, -96[rbp]
-	lea	rax, -100[rbp]
+	lea	rdx, -112[rbp]
+	lea	rax, -116[rbp]
 	lea	rcx, .LC1[rip]
 	mov	rsi, rax
 	mov	rdi, rcx
 	mov	eax, 0
 	call	__isoc23_scanf@PLT
 .L2:
-	mov	eax, DWORD PTR -100[rbp]
+	mov	eax, DWORD PTR -116[rbp]
 	test	eax, eax
 	jle	.L3
-	mov	eax, DWORD PTR -96[rbp]
+	mov	eax, DWORD PTR -112[rbp]
 	test	eax, eax
 	jle	.L3
-	mov	esi, DWORD PTR -96[rbp]
-	mov	edi, DWORD PTR -100[rbp]
+	mov	esi, DWORD PTR -112[rbp]
+	mov	edi, DWORD PTR -116[rbp]
 	movsxd	rax, esi
 	sub	rax, 1
 	mov	QWORD PTR -64[rbp], rax
@@ -156,13 +159,13 @@ main:
 	shr	rax, 3
 	sal	rax, 3
 	mov	QWORD PTR -48[rbp], rax
-	mov	DWORD PTR -92[rbp], 0
+	mov	DWORD PTR -108[rbp], 0
 	pxor	xmm0, xmm0
-	movsd	QWORD PTR -72[rbp], xmm0
-	mov	DWORD PTR -88[rbp], 0
+	movsd	QWORD PTR -80[rbp], xmm0
+	mov	DWORD PTR -104[rbp], 0
 	jmp	.L7
 .L12:
-	mov	DWORD PTR -84[rbp], 0
+	mov	DWORD PTR -100[rbp], 0
 	jmp	.L8
 .L11:
 	lea	rax, .LC4[rip]
@@ -171,13 +174,13 @@ main:
 	call	printf@PLT
 	mov	rdx, r12
 	shr	rdx, 3
-	mov	eax, DWORD PTR -88[rbp]
+	mov	eax, DWORD PTR -104[rbp]
 	cdqe
 	imul	rax, rdx
 	lea	rdx, 0[0+rax*8]
 	mov	rax, QWORD PTR -48[rbp]
 	add	rdx, rax
-	mov	eax, DWORD PTR -84[rbp]
+	mov	eax, DWORD PTR -100[rbp]
 	cdqe
 	sal	rax, 3
 	add	rdx, rax
@@ -189,55 +192,55 @@ main:
 	mov	rsi, r12
 	shr	rsi, 3
 	mov	rax, QWORD PTR -48[rbp]
-	mov	edx, DWORD PTR -84[rbp]
+	mov	edx, DWORD PTR -100[rbp]
 	movsxd	rcx, edx
-	mov	edx, DWORD PTR -88[rbp]
+	mov	edx, DWORD PTR -104[rbp]
 	movsxd	rdx, edx
 	imul	rdx, rsi
 	add	rdx, rcx
 	movsd	xmm0, QWORD PTR [rax+rdx*8]
 	comisd	xmm0, QWORD PTR .LC6[rip]
 	jbe	.L9
-	add	DWORD PTR -92[rbp], 1
+	add	DWORD PTR -108[rbp], 1
 	mov	rsi, r12
 	shr	rsi, 3
 	mov	rax, QWORD PTR -48[rbp]
-	mov	edx, DWORD PTR -84[rbp]
+	mov	edx, DWORD PTR -100[rbp]
 	movsxd	rcx, edx
-	mov	edx, DWORD PTR -88[rbp]
+	mov	edx, DWORD PTR -104[rbp]
 	movsxd	rdx, edx
 	imul	rdx, rsi
 	add	rdx, rcx
 	movsd	xmm0, QWORD PTR [rax+rdx*8]
-	movsd	xmm1, QWORD PTR -72[rbp]
+	movsd	xmm1, QWORD PTR -80[rbp]
 	addsd	xmm0, xmm1
-	movsd	QWORD PTR -72[rbp], xmm0
+	movsd	QWORD PTR -80[rbp], xmm0
 .L9:
-	add	DWORD PTR -84[rbp], 1
+	add	DWORD PTR -100[rbp], 1
 .L8:
-	mov	eax, DWORD PTR -96[rbp]
-	cmp	DWORD PTR -84[rbp], eax
+	mov	eax, DWORD PTR -112[rbp]
+	cmp	DWORD PTR -100[rbp], eax
 	jl	.L11
-	add	DWORD PTR -88[rbp], 1
+	add	DWORD PTR -104[rbp], 1
 .L7:
-	mov	eax, DWORD PTR -100[rbp]
-	cmp	DWORD PTR -88[rbp], eax
+	mov	eax, DWORD PTR -116[rbp]
+	cmp	DWORD PTR -104[rbp], eax
 	jl	.L12
 	lea	rax, .LC7[rip]
 	mov	rdi, rax
 	call	puts@PLT
-	mov	DWORD PTR -80[rbp], 0
+	mov	DWORD PTR -96[rbp], 0
 	jmp	.L13
 .L16:
-	mov	DWORD PTR -76[rbp], 0
+	mov	DWORD PTR -92[rbp], 0
 	jmp	.L14
 .L15:
 	mov	rsi, r12
 	shr	rsi, 3
 	mov	rax, QWORD PTR -48[rbp]
-	mov	edx, DWORD PTR -76[rbp]
+	mov	edx, DWORD PTR -92[rbp]
 	movsxd	rcx, edx
-	mov	edx, DWORD PTR -80[rbp]
+	mov	edx, DWORD PTR -96[rbp]
 	movsxd	rdx, edx
 	imul	rdx, rsi
 	add	rdx, rcx
@@ -247,21 +250,21 @@ main:
 	mov	rdi, rdx
 	mov	eax, 1
 	call	printf@PLT
-	add	DWORD PTR -76[rbp], 1
+	add	DWORD PTR -92[rbp], 1
 .L14:
-	mov	eax, DWORD PTR -96[rbp]
-	cmp	DWORD PTR -76[rbp], eax
+	mov	eax, DWORD PTR -112[rbp]
+	cmp	DWORD PTR -92[rbp], eax
 	jl	.L15
 	mov	edi, 10
 	call	putchar@PLT
-	add	DWORD PTR -80[rbp], 1
+	add	DWORD PTR -96[rbp], 1
 .L13:
-	mov	eax, DWORD PTR -100[rbp]
-	cmp	DWORD PTR -80[rbp], eax
+	mov	eax, DWORD PTR -116[rbp]
+	cmp	DWORD PTR -96[rbp], eax
 	jl	.L16
 	pxor	xmm1, xmm1
-	cvtsi2sd	xmm1, DWORD PTR -92[rbp]
-	movsd	xmm0, QWORD PTR -72[rbp]
+	cvtsi2sd	xmm1, DWORD PTR -108[rbp]
+	movsd	xmm0, QWORD PTR -80[rbp]
 	divsd	xmm0, xmm1
 	movq	rax, xmm0
 	lea	rdx, .LC9[rip]
@@ -269,13 +272,68 @@ main:
 	mov	rdi, rdx
 	mov	eax, 1
 	call	printf@PLT
+	mov	DWORD PTR -88[rbp], 0
+	jmp	.L17
+.L22:
+	mov	rax, QWORD PTR -48[rbp]
+	mov	edx, DWORD PTR -88[rbp]
+	movsxd	rdx, edx
+	movsd	xmm0, QWORD PTR [rax+rdx*8]
+	movsd	QWORD PTR -72[rbp], xmm0
+	mov	DWORD PTR -84[rbp], 0
+	jmp	.L18
+.L21:
+	mov	rsi, r12
+	shr	rsi, 3
+	mov	rax, QWORD PTR -48[rbp]
+	mov	edx, DWORD PTR -88[rbp]
+	movsxd	rcx, edx
+	mov	edx, DWORD PTR -84[rbp]
+	movsxd	rdx, edx
+	imul	rdx, rsi
+	add	rdx, rcx
+	movsd	xmm1, QWORD PTR [rax+rdx*8]
+	movsd	xmm0, QWORD PTR -72[rbp]
+	comisd	xmm0, xmm1
+	jbe	.L19
+	mov	rsi, r12
+	shr	rsi, 3
+	mov	rax, QWORD PTR -48[rbp]
+	mov	edx, DWORD PTR -88[rbp]
+	movsxd	rcx, edx
+	mov	edx, DWORD PTR -84[rbp]
+	movsxd	rdx, edx
+	imul	rdx, rsi
+	add	rdx, rcx
+	movsd	xmm0, QWORD PTR [rax+rdx*8]
+	movsd	QWORD PTR -72[rbp], xmm0
+.L19:
+	add	DWORD PTR -84[rbp], 1
+.L18:
+	mov	eax, DWORD PTR -116[rbp]
+	cmp	DWORD PTR -84[rbp], eax
+	jl	.L21
+	mov	eax, DWORD PTR -88[rbp]
+	lea	ecx, 1[rax]
+	mov	rax, QWORD PTR -72[rbp]
+	lea	rdx, .LC10[rip]
+	movq	xmm0, rax
+	mov	esi, ecx
+	mov	rdi, rdx
+	mov	eax, 1
+	call	printf@PLT
+	add	DWORD PTR -88[rbp], 1
+.L17:
+	mov	eax, DWORD PTR -112[rbp]
+	cmp	DWORD PTR -88[rbp], eax
+	jl	.L22
 	mov	eax, 0
 	mov	rsp, r13
 	mov	rdx, QWORD PTR -40[rbp]
 	sub	rdx, QWORD PTR fs:40
-	je	.L18
+	je	.L24
 	call	__stack_chk_fail@PLT
-.L18:
+.L24:
 	lea	rsp, -24[rbp]
 	pop	rbx
 	pop	r12
